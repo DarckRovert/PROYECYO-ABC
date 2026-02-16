@@ -1,0 +1,21 @@
+{
+  "name": "Clase ABC - Academia Virtual",
+  "short_name": "Clase ABC",
+  "description": "Plataforma de educación virtual de Clase ABC.",
+  "start_url": "/aula.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#3b82f6",
+  "icons": [
+    {
+      "src": "recursos/logo de la academia abc.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "recursos/logo de la academia abc.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

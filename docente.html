@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Docente | Clase ABC</title>
+    <link rel="icon" type="image/png" href="recursos/logo de la academia abc.png">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="aula-body">
+    <!-- Navbar Docente -->
+    <nav class="navbar" style="position: sticky;">
+        <div class="container nav-container">
+            <div class="menu-toggle" id="mobile-menu-toggle"
+                style="font-size: 1.5rem; cursor: pointer; display: none; margin-right: 15px; color: var(--text-main);">
+                <i class="fas fa-bars"></i>
+            </div>
+            <a href="index.html" class="logo">
+                <img src="recursos/logo de la academia abc.png" alt="Logo" class="nav-logo-img">
+                Clase <span class="highlight">ABC</span>
+                <span class="badge"
+                    style="margin-left: 10px; font-size: 0.7rem; background: var(--secondary-color); color: white; padding: 2px 8px; border-radius: 4px;">DOCENTE</span>
+            </a>
+            <div class="user-profile" style="display: flex; align-items: center;">
+                <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema"
+                    style="background: transparent; border: none; color: white; cursor: pointer; font-size: 1.2rem; margin-right: 15px;">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div style="text-align: right; margin-right: 10px;">
+                    <span class="user-name" id="userNameNav" style="display: block; font-weight: 600;">Profesor</span>
+                    <small style="color: rgba(255,255,255,0.8); font-size: 0.75rem;">Docente</small>
+                </div>
+                <div class="avatar-circle" style="background: var(--primary-color); color: white;">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="welcome-card" style="background: linear-gradient(135deg, #1e293b, #334155);">
+                <h2>Panel de Control</h2>
+                <p>Gestión Académica</p>
+                <button class="btn btn-sm btn-outline-light" onclick="auth.signOut()">Cerrar Sesión</button>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active"><i class="fas fa-home"></i>
+                    Inicio</a>
+                <a href="#" class="menu-item" onclick="openModal('modalAviso')"><i class="fas fa-bullhorn"></i> Publicar
+                    Avisos</a>
+                <a href="#" class="menu-item" onclick="openModal('modalNotas')"><i class="fas fa-clipboard-list"></i>
+                    Calificaciones</a>
+                <a href="#" class="menu-item" onclick="openModal('modalLinks')"><i class="fas fa-link"></i> Gestionar
+                    Links</a>
+                <a href="#" class="menu-item" onclick="openModal('modalAlumnos')"><i class="fas fa-user-graduate"></i>
+                    Admisión</a>
+                <a href="#" class="menu-item" onclick="openModal('modalBiblioteca')"><i class="fas fa-book"></i>
+                    Biblioteca</a>
+                <a href="#" class="menu-item" onclick="openModal('modalAsistencias')"><i
+                        class="fas fa-clipboard-check"></i>
+                    Asistencias</a>
+                <a href="#" class="menu-item" onclick="openModal('modalExamenes')"><i class="fas fa-file-alt"></i>
+                    Exámenes</a>
+                <a href="#" class="menu-item" onclick="openModal('modalChat')"><i class="fas fa-comments"></i> Chat
+                    Aula</a>
+                <a href="#" class="menu-item" onclick="openModal('modalReportes')"><i class="fas fa-chart-line"></i>
+                    Reportes</a>
+                <a href="#" class="menu-item" onclick="openModal('modalPagosDocente')"><i
+                        class="fas fa-money-bill-wave"></i> Pagos</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-grid">
+            <!-- Quick Actions -->
+            <div class="dashboard-card" style="grid-column: 1 / -1;">
+                <h3><i class="fas fa-bolt"></i> Acciones Rápidas</h3>
+                <div class="action-buttons" style="display: flex; gap: 15px; margin-top: 15px;">
+                    <button class="btn btn-primary" onclick="openModal('modalAviso')">
+                        <i class="fas fa-plus"></i> Nuevo Aviso
+                    </button>
+                    <button class="btn btn-secondary" onclick="openModal('modalLinks')">
+                        <i class="fas fa-video"></i> Actualizar Zoom
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Classes -->
+            <div class="dashboard-card info-card">
+                <div class="card-header">
+                    <h3>Mis Cursos Activos</h3>
+                </div>
+                <ul class="schedule-list">
+                    <li class="active">
+                        <span class="subject">Físca I</span>
+                        <span class="time">Lun/Mie 4:00 PM</span>
+                        <span class="status">35 Alumnos</span>
+                    </li>
+                    <li>
+                        <span class="subject">Física II</span>
+                        <span class="time">Mar/Jue 6:00 PM</span>
+                        <span class="status">28 Alumnos</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Recent Activity Placeholder -->
+            <div class="dashboard-card info-card">
+                <div class="card-header">
+                    <h3>Estado del Sistema</h3>
+                </div>
+                <div class="system-status">
+                    <p><i class="fas fa-circle text-success" style="color: #10b981;"></i> Base de Datos:
+                        <strong>Conectada</strong>
+                    </p>
+                    <p><i class="fas fa-check-circle text-primary" style="color: #3b82f6;"></i> Auth:
+                        <strong>Activo</strong>
+                    </p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Modal Admisión Alumnos -->
+    <div id="modalAlumnos" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalAlumnos')">&times;</span>
+            <h2>🎓 Admisión Digital</h2>
+            <p style="margin-bottom: 15px; font-size: 0.9em; color: var(--text-light);">Registra un nuevo estudiante en
+                el sistema.</p>
+
+            <form id="formAlumno">
+                <div class="form-group">
+                    <label>Nombre Completo</label>
+                    <input type="text" id="alumnoNombre" class="form-control" required placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" id="alumnoEmail" class="form-control" required placeholder="juan@alumno.com">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="alumnoPass" class="form-control" required value="alumno123"
+                        placeholder="Mínimo 6 caracteres">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Inscribir
+                    Alumno</button>
+            </form>
+
+            <hr style="margin: 20px 0; border: 0; border-top: 1px solid #eee;">
+
+            <h3>📋 Alumnos Matriculados</h3>
+            <div style="max-height: 200px; overflow-y: auto; margin-top: 10px;">
+                <table class="table" style="width: 100%; font-size: 0.9rem;">
+                    <thead>
+                        <tr style="background: #f8f9fa;">
+                            <th>Nombre</th>
+                            <th>Email</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaAlumnosBody">
+                        <tr>
+                            <td colspan="3" style="text-align: center;">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    </div>
+    </div>
+
+    <!-- Modal Biblioteca -->
+    <div id="modalBiblioteca" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalBiblioteca')">&times;</span>
+            <h2>📚 Biblioteca Virtual</h2>
+            <p style="margin-bottom: 20px; font-size: 0.9em; color: var(--text-light);">Comparte material educativo con
+                tus alumnos.</p>
+
+            <form id="formRecurso">
+                <div class="form-group">
+                    <label>Título del Recurso</label>
+                    <input type="text" id="recursoTitulo" class="form-control" required
+                        placeholder="Ej: Diapositivas Clase 1">
+                </div>
+                <div class="form-group">
+                    <label>Tipo</label>
+                    <select id="recursoTipo" class="form-control">
+                        <option value="pdf">Documento PDF 📄</option>
+                        <option value="video">Video Clase 🎬</option>
+                        <option value="link">Enlace Externo 🔗</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Enlace (Drive, YouTube, etc)</label>
+                    <input type="url" id="recursoLink" class="form-control" required placeholder="https://...">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Publicar Recurso</button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <!-- Modal Asistencias -->
+    <div id="modalAsistencias" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closeModal('modalAsistencias')">&times;</span>
+            <h2>✅ Control de Asistencia</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <p style="margin: 0; color: var(--text-light);">Alumnos registrados HOY (<span
+                        id="asistenciaFecha"></span>)</p>
+                <button class="btn btn-secondary" onclick="exportarAsistencias()"
+                    style="background: #10b981; border: none; font-size: 0.9rem; padding: 5px 15px;">
+                    <i class="fas fa-file-excel"></i> Exportar Todo
+                </button>
+            </div>
+
+            <div style="max-height: 300px; overflow-y: auto; border: 1px solid #eee; border-radius: 8px;">
+                <table style="width: 100%; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead style="background: #f8f9fa;">
+                        <tr>
+                            <th style="padding: 10px; text-align: left;">Hora</th>
+                            <th style="padding: 10px; text-align: left;">Alumno</th>
+                            <th style="padding: 10px; text-align: left;">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="asistenciasTableBody">
+                        <tr>
+                            <td colspan="3" style="padding: 20px; text-align: center;">Cargando...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn btn-secondary btn-block" style="margin-top: 15px;"
+                onclick="closeModal('modalAsistencias')">Cerrar</button>
+        </div>
+    </div>
+
+
+    <!-- Modal Exámenes -->
+    <div id="modalExamenes" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <span class="close" onclick="closeModal('modalExamenes')">&times;</span>
+            <h2>📝 Crear Examen Automático</h2>
+            <p class="text-secondary">Los alumnos verán esto inmediatamente en su panel.</p>
+
+            <form id="formExamen">
+                <div class="row" style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 2;">
+                        <label>Título del Examen</label>
+                        <input type="text" id="examenTitulo" class="form-control" required
+                            placeholder="Ej: Simulacro Semanal 1">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Duración (min)</label>
+                        <input type="number" id="examenDuracion" class="form-control" required value="60">
+                    </div>
+                </div>
+
+                <div id="preguntasContainer"
+                    style="max-height: 300px; overflow-y: auto; margin: 15px 0; padding: 10px; border: 1px solid #eee; border-radius: 8px;">
+                    <!-- Las preguntas se agregarán aquí dinámicamente -->
+                </div>
+
+                <button type="button" class="btn btn-secondary btn-sm" onclick="agregarPreguntaUI()"
+                    style="width: 100%; margin-bottom: 15px; border-style: dashed;">
+                    <i class="fas fa-plus-circle"></i> Agregar Pregunta
+                </button>
+
+                <button type="submit" class="btn btn-primary btn-block">Publicar Examen</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Chat Docente -->
+    <div id="modalChat" class="modal">
+        <div class="modal-content"
+            style="max-width: 500px; height: 600px; display: flex; flex-direction: column; padding: 0;">
+            <div
+                style="padding: 15px; background: var(--primary-color); color: white; border-top-left-radius: 8px; border-top-right-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="margin: 0; font-size: 1.1rem;"><i class="fas fa-comments"></i> Chat del Aula (En Vivo)</h3>
+                <span class="close" onclick="closeModal('modalChat')" style="color: white; opacity: 0.8;">&times;</span>
+            </div>
+
+            <div id="chatMessagesDocente" class="chat-messages" style="flex: 1; background: #f3f4f6;">
+                <p style="text-align: center; color: #999; margin-top: 50px;">Cargando historial...</p>
+            </div>
+
+            <form class="chat-input-area" onsubmit="enviarMensajeDocente(event)">
+                <input type="text" id="chatInputDocente" class="form-control" placeholder="Escribe como Profesor..."
+                    style="margin-bottom: 0;" required autocomplete="off">
+                <button type="submit" class="btn btn-primary" style="padding: 0 15px; border-radius: 8px;">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Chat Docente -->
+    <!-- ... (previous modal) ... -->
+
+    <!-- Modal Reportes (Analytics) -->
+    <div id="modalReportes" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <span class="close" onclick="closeModal('modalReportes')">&times;</span>
+            <h2>📈 Rendimiento Académico</h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                <div class="chart-container" style="background: #f9f9f9; padding: 15px; border-radius: 10px;">
+                    <h4 style="text-align: center;">Promedio por Examen</h4>
+                    <canvas id="chartPromedios"></canvas>
+                </div>
+                <div class="chart-container" style="background: #f9f9f9; padding: 15px; border-radius: 10px;">
+                    <h4 style="text-align: center;">Tasa de Aprobación Global</h4>
+                    <canvas id="chartAprobacion"></canvas>
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; text-align: center;">
+                <button class="btn btn-primary" onclick="cargarAnalytics()">🔄 Actualizar Datos</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Pagos (Docente) -->
+    <div id="modalPagosDocente" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close" onclick="closeModal('modalPagosDocente')">&times;</span>
+            <h2>💳 Gestión de Pagos</h2>
+            <div style="margin-bottom: 20px;">
+                <p>Valida los reportes de pago de los alumnos. El estado cambiará automáticamente.</p>
+            </div>
+
+            <div style="overflow-x: auto;">
+                <table class="table" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #f8f9fa; border-bottom: 2px solid #eee;">
+                            <th style="padding: 10px; text-align: left;">Fecha</th>
+                            <th style="padding: 10px; text-align: left;">Alumno</th>
+                            <th style="padding: 10px; text-align: left;">Detalle</th>
+                            <th style="padding: 10px; text-align: left;">Monto</th>
+                            <th style="padding: 10px; text-align: center;">Estado</th>
+                            <th style="padding: 10px; text-align: center;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaPagosDocente">
+                        <tr>
+                            <td colspan="6" style="padding: 20px; text-align: center;">Cargando pagos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; margin-top: 20px;">
+                <p>Registro de actividad reciente de los alumnos.</p>
+                <button class="btn btn-secondary" onclick="exportarAsistencias()"
+                    style="background: #10b981; border: none; color: white; cursor: pointer;">
+                    <i class="fas fa-file-excel"></i> Exportar a Excel
+                </button>
+            </div>
+            <ul id="listaAsistencias" class="list-group">
+                <!-- Se llena con JS -->
+                <li style="text-align: center; color: #666;">Cargando...</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Aviso -->
+    <div id="modalAviso" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalAviso')">&times;</span>
+            <h2>📢 Nuevo Anuncio</h2>
+            <form id="formAviso">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="avisoTitulo" class="form-control" required placeholder="Ej: Examen Mañana">
+                </div>
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea id="avisoMensaje" class="form-control" rows="4" required
+                        placeholder="Detalles del anuncio..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Prioridad</label>
+                    <select id="avisoPrioridad" class="form-control">
+                        <option value="normal">Normal ℹ️</option>
+                        <option value="high">Alta 🚨</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Publicar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Actualizar Links -->
+    <div id="modalLinks" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalLinks')">&times;</span>
+            <h2>🔗 Actualizar Enlaces</h2>
+            <p style="margin-bottom: 15px; font-size: 0.9em; color: var(--text-light);">Estos cambios se reflejarán
+                inmediatamente en el panel de los alumnos.</p>
+            <form id="formLinks">
+                <div class="form-group">
+                    <label><i class="fas fa-video"></i> Link de Zoom</label>
+                    <input type="url" id="linkZoom" class="form-control" required placeholder="https://zoom.us/j/...">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-chalkboard"></i> Link de Classroom</label>
+                    <input type="url" id="linkClassroom" class="form-control" required
+                        placeholder="https://classroom.google.com/...">
+                </div>
+                <button type="submit" class="btn btn-secondary btn-block">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Calificaciones -->
+    <div id="modalNotas" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('modalNotas')">&times;</span>
+            <h2>📊 Publicar Calificaciones</h2>
+            <p style="margin-bottom: 15px; font-size: 0.9em; color: var(--text-light);">Sube el link del PDF o Drive con
+                las notas.</p>
+            <form id="formNotas">
+                <div class="form-group">
+                    <label>Título (ej: Primer Bimestre)</label>
+                    <input type="text" id="notaTitulo" class="form-control" required
+                        placeholder="Ej: Notas Parciales Física">
+                </div>
+                <div class="form-group">
+                    <label>Enlace al Archivo (Drive/PDF)</label>
+                    <input type="url" id="notaLink" class="form-control" required
+                        placeholder="https://drive.google.com/...">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Publicar Notas</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="firebase-config.js"></script>
+    <script>
+        // Global Error Handler
+        window.onerror = function (message, source, lineno, colno, error) {
+            console.error("Global Error:", message, lineno);
+            // alert("Error en el sistema: " + message); // Uncomment for aggressive debugging
+        };
+
+        // Ensure variables are available
+        const auth = window.auth || firebase.auth();
+        const db = window.db || firebase.firestore();
+
+        console.log("Panel Docente: Script Iniciado");
+
+        // Teacher Auth Guard
+        auth.onAuthStateChanged(user => {
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                console.log("Docente autenticado:", user.email);
+                const shortName = user.displayName || user.email.split('@')[0];
+                const userNameEl = document.querySelector('.user-name');
+                const userNameNavEl = document.getElementById('userNameNav');
+
+                if (userNameEl) userNameEl.textContent = shortName;
+                if (userNameNavEl) userNameNavEl.textContent = shortName;
+
+                // Cargar Links Actuales al abrir
+                loadCurrentLinks();
+            }
+        });
+
+        // 9. Theme Toggle Logic
+        const themeToggle = document.getElementById('theme-toggle');
+        const icon = themeToggle ? themeToggle.querySelector('i') : null;
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme);
+            if (icon) updateIcon(savedTheme);
+        }
+
+        if (themeToggle) {
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                if (icon) updateIcon(newTheme);
+            });
+        }
+
+        function updateIcon(theme) {
+            if (!icon) return;
+            if (theme === 'dark') {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+
+        // --- MOBILE SIDEBAR LOGIC ---
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const sidebar = document.querySelector('.dashboard-sidebar');
+
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', (e) => {
+                e.stopPropagation(); // Avoid immediate close
+                sidebar.classList.toggle('active');
+            });
+
+            // Close when clicking outside
+            document.addEventListener('click', (e) => {
+                if (sidebar.classList.contains('active') && !sidebar.contains(e.target) && e.target !== mobileToggle) {
+                    sidebar.classList.remove('active');
+                }
+            });
+
+            // Close when clicking a link
+            const links = sidebar.querySelectorAll('a');
+            links.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) sidebar.classList.remove('active');
+                });
+            });
+        }
+
+        // UI Helpers & Modal Logic
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        }
+
+        function openModal(id) {
+            console.log("Intentando abrir modal:", id);
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.style.display = 'block';
+            } else {
+                console.error("Modal no encontrado:", id);
+                return;
+            }
+
+            // Special initialization for specific modals
+            try {
+                if (id === 'modalAsistencias') openAsistenciaListener();
+                if (id === 'modalExamenes' && document.getElementById('preguntasContainer').children.length === 0) agregarPreguntaUI();
+                if (id === 'modalChat') initChatDocente();
+                if (id === 'modalReportes') setTimeout(cargarAnalytics, 500);
+                if (id === 'modalPagosDocente') initPagosDocente();
+                if (id === 'modalAlumnos') listarAlumnos();
+            } catch (e) {
+                console.error("Error inicializando modal:", e);
+            }
+        }
+
+        // Expose to window explicitly
+        window.openModal = openModal;
+        window.closeModal = closeModal;
+
+        window.onclick = function (event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+
+        // --- LÓGICA DE FIRESTORE ---
+
+        // 1. Publicar Aviso
+        const formAviso = document.getElementById('formAviso');
+        if (formAviso) {
+            formAviso.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const titulo = document.getElementById('avisoTitulo').value;
+                const mensaje = document.getElementById('avisoMensaje').value;
+                const prioridad = document.getElementById('avisoPrioridad').value;
+
+                db.collection('avisos').add({
+                    titulo: titulo,
+                    mensaje: mensaje,
+                    prioridad: prioridad,
+                    fecha: firebase.firestore.FieldValue.serverTimestamp(),
+                    autor: auth.currentUser ? auth.currentUser.email : 'anon'
+                }).then(() => {
+                    alert('¡Aviso publicado exitosamente!');
+                    closeModal('modalAviso');
+                    formAviso.reset();
+                }).catch((error) => {
+                    console.error("Error al publicar:", error);
+                    alert('Error al publicar aviso.');
+                });
+            });
+        }
+
+        // 2. Actualizar Links
+        function loadCurrentLinks() {
+            db.collection('config').doc('clases').get().then((doc) => {
+                if (doc.exists) {
+                    const data = doc.data();
+                    const elZoom = document.getElementById('linkZoom');
+                    const elClass = document.getElementById('linkClassroom');
+                    if (elZoom) elZoom.value = data.zoomUrl || '';
+                    if (elClass) elClass.value = data.classroomUrl || '';
+                }
+            }).catch(e => console.log("Error loading links", e));
+        }
+
+        const formLinks = document.getElementById('formLinks');
+        if (formLinks) {
+            formLinks.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const zoom = document.getElementById('linkZoom').value;
+                const classroom = document.getElementById('linkClassroom').value;
+
+                db.collection('config').doc('clases').set({
+                    zoomUrl: zoom,
+                    classroomUrl: classroom,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true }).then(() => {
+                    alert('¡Enlaces actualizados!');
+                    closeModal('modalLinks');
+                }).catch((error) => {
+                    alert('Error al guardar enlaces.');
+                });
+            });
+        }
+
+        // 3. Publicar Notas
+        const formNotas = document.getElementById('formNotas');
+        if (formNotas) {
+            formNotas.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const titulo = document.getElementById('notaTitulo').value;
+                const link = document.getElementById('notaLink').value;
+
+                db.collection('notas').add({
+                    titulo: titulo,
+                    link: link,
+                    fecha: firebase.firestore.FieldValue.serverTimestamp(),
+                    autor: auth.currentUser.email
+                }).then(() => {
+                    alert('¡Calificaciones publicadas!');
+                    closeModal('modalNotas');
+                    formNotas.reset();
+                }).catch((error) => {
+                    alert('Error al publicar notas.');
+                });
+            });
+        }
+
+        // 4. Admisión de Alumnos
+        const formAlumno = document.getElementById('formAlumno');
+        if (formAlumno) {
+            formAlumno.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const nombre = document.getElementById('alumnoNombre').value;
+                const email = document.getElementById('alumnoEmail').value;
+                const pass = document.getElementById('alumnoPass').value;
+                const btn = e.target.querySelector('button');
+
+                btn.disabled = true;
+                btn.textContent = "Procesando...";
+
+                // Inicializar App Secundaria
+                let secondaryApp = null;
+                const config = window.firebaseConfig || undefined; // Use global config
+
+                try {
+                    if (firebase.apps.length < 2) {
+                        secondaryApp = firebase.initializeApp(config, "Secondary");
+                    } else {
+                        secondaryApp = firebase.apps[1];
+                    }
+                    const secondaryAuth = secondaryApp.auth();
+
+                    secondaryAuth.createUserWithEmailAndPassword(email, pass)
+                        .then((userCredential) => {
+                            return db.collection('users').doc(userCredential.user.uid).set({
+                                displayName: nombre,
+                                email: email,
+                                role: 'student',
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                        })
+                        .then(() => {
+                            alert(`✅ ¡Alumno ${nombre} inscrito!`);
+                            secondaryAuth.signOut();
+                            formAlumno.reset();
+                            closeModal('modalAlumnos');
+                        })
+                        .catch((error) => {
+                            console.error("Error admisión:", error);
+                            alert("Error: " + error.message);
+                        })
+                        .finally(() => {
+                            btn.disabled = false;
+                            btn.textContent = "Inscribir Alumno";
+                        });
+                } catch (err) {
+                    console.error("Firebase init error", err);
+                    btn.disabled = false;
+                    alert("Error inicializando sistema de registro.");
+                }
+            });
+        }
+
+        // 4.1 Listar Alumnos
+        function listarAlumnos() {
+            const tbody = document.getElementById('listaAlumnosBody');
+            if (!tbody) return;
+
+            db.collection('users').where('role', '==', 'student').onSnapshot(snapshot => {
+                tbody.innerHTML = '';
+                if (snapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="3" style="text-align: center;">No hay alumnos.</td></tr>';
+                    return;
+                }
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const row = `
+                        <tr>
+                            <td>${data.displayName || '---'}</td>
+                            <td>${data.email}</td>
+                            <td>
+                                <button onclick="resetPass('${data.email}')" style="background:none; border:none; color: #3b82f6; cursor: pointer;">
+                                    <i class="fas fa-key"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            });
+        }
+
+        window.resetPass = function (email) {
+            if (confirm('¿Enviar correo de reset a ' + email + '?')) {
+                auth.sendPasswordResetEmail(email)
+                    .then(() => alert('Correo enviado.'))
+                    .catch(e => alert(e.message));
+            }
+        };
+
+        // 5. Biblioteca
+        const formRecurso = document.getElementById('formRecurso');
+        if (formRecurso) {
+            formRecurso.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const titulo = document.getElementById('recursoTitulo').value;
+                const tipo = document.getElementById('recursoTipo').value;
+                const link = document.getElementById('recursoLink').value;
+
+                db.collection('biblioteca').add({
+                    titulo: titulo,
+                    tipo: tipo,
+                    link: link,
+                    autor: auth.currentUser.email,
+                    fecha: firebase.firestore.FieldValue.serverTimestamp()
+                }).then(() => {
+                    alert('📚 ¡Recurso añadido!');
+                    formRecurso.reset();
+                    closeModal('modalBiblioteca');
+                }).catch(err => alert('Error al guardar recurso.'));
+            });
+        }
+
+        // 6. Asistencias
+        let attendanceUnsubscribe = null;
+        function openAsistenciaListener() {
+            const todayStr = new Date().toDateString();
+            const fechaEl = document.getElementById('asistenciaFecha');
+            if (fechaEl) fechaEl.textContent = todayStr;
+            const tableBody = document.getElementById('asistenciasTableBody');
+            if (!tableBody) return;
+
+            if (attendanceUnsubscribe) attendanceUnsubscribe();
+
+            attendanceUnsubscribe = db.collection('asistencias')
+                .where('fechaString', '==', todayStr)
+                .orderBy('fecha', 'desc')
+                .onSnapshot((snapshot) => {
+                    tableBody.innerHTML = '';
+                    if (snapshot.empty) {
+                        tableBody.innerHTML = '<tr><td colspan="3" style="padding: 20px; text-align: center; color: #999;">Sin asistencias hoy.</td></tr>';
+                    }
+                    snapshot.forEach((doc) => {
+                        const data = doc.data();
+                        const row = `
+                        <tr style="border-bottom: 1px solid #eee;">
+                            <td style="padding: 10px;">${data.hora}</td>
+                            <td style="padding: 10px;">${data.email}</td>
+                            <td style="padding: 10px;"><span style="background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem;">Presente</span></td>
+                        </tr>`;
+                        tableBody.innerHTML += row;
+                    });
+                });
+        }
+
+        // 7. Exámenes
+        let preguntasCount = 0;
+        function agregarPreguntaUI() {
+            preguntasCount++;
+            const container = document.getElementById('preguntasContainer');
+            if (!container) return;
+
+            const preguntaDiv = document.createElement('div');
+            preguntaDiv.className = 'pregunta-item';
+            preguntaDiv.style.cssText = "background: #f9f9f9; padding: 15px; margin-bottom: 15px; border-radius: 8px;";
+            preguntaDiv.innerHTML = `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                    <strong>Pregunta ${preguntasCount}</strong>
+                    <button type="button" onclick="this.parentElement.parentElement.remove()" style="color: red; border: none; background: none; cursor: pointer;">&times;</button>
+                </div>
+                <input type="text" class="form-control p-pregunta" placeholder="Pregunta..." required style="margin-bottom: 10px; font-weight: bold;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input type="text" class="form-control p-opt1" placeholder="A" required>
+                    <input type="text" class="form-control p-opt2" placeholder="B" required>
+                    <input type="text" class="form-control p-opt3" placeholder="C" required>
+                    <input type="text" class="form-control p-opt4" placeholder="D" required>
+                </div>
+                <div style="margin-top: 10px;">
+                    <label style="font-size: 0.8rem;">Correcta:</label>
+                    <select class="form-control p-correcta">
+                        <option value="0">A</option><option value="1">B</option>
+                        <option value="2">C</option><option value="3">D</option>
+                    </select>
+                </div>
+            `;
+            container.appendChild(preguntaDiv);
+        }
+        window.agregarPreguntaUI = agregarPreguntaUI;
+
+        const formExamen = document.getElementById('formExamen');
+        if (formExamen) {
+            formExamen.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const titulo = document.getElementById('examenTitulo').value;
+                const duracion = document.getElementById('examenDuracion').value;
+                const preguntasDivs = document.querySelectorAll('.pregunta-item');
+                const preguntas = [];
+
+                preguntasDivs.forEach(div => {
+                    preguntas.push({
+                        texto: div.querySelector('.p-pregunta').value,
+                        opciones: [
+                            div.querySelector('.p-opt1').value,
+                            div.querySelector('.p-opt2').value,
+                            div.querySelector('.p-opt3').value,
+                            div.querySelector('.p-opt4').value
+                        ],
+                        correcta: parseInt(div.querySelector('.p-correcta').value)
+                    });
+                });
+
+                if (preguntas.length === 0) {
+                    alert("Agrega al menos una pregunta.");
+                    return;
+                }
+
+                db.collection('examenes').add({
+                    titulo: titulo,
+                    duracion: parseInt(duracion),
+                    preguntas: preguntas,
+                    activo: true,
+                    fecha: firebase.firestore.FieldValue.serverTimestamp(),
+                    autor: auth.currentUser.email
+                }).then(() => {
+                    alert('📝 ¡Examen Publicado!');
+                    closeModal('modalExamenes');
+                    formExamen.reset();
+                    document.getElementById('preguntasContainer').innerHTML = '';
+                }).catch(err => alert('Error al publicar examen.'));
+            });
+        }
+
+        // 8. Chat
+        let chatUnsubscribeDocente = null;
+        function initChatDocente() {
+            const container = document.getElementById('chatMessagesDocente');
+            if (!container) return;
+            if (chatUnsubscribeDocente) chatUnsubscribeDocente();
+
+            chatUnsubscribeDocente = db.collection('mensajes').orderBy('fecha', 'asc').limitToLast(50)
+                .onSnapshot(snapshot => {
+                    container.innerHTML = '';
+                    if (snapshot.empty) {
+                        container.innerHTML = '<p style="text-align: center; color: #999;">Sin mensajes.</p>';
+                        return;
+                    }
+                    snapshot.forEach(doc => {
+                        const msg = doc.data();
+                        const isMine = msg.email === auth.currentUser.email;
+                        const div = document.createElement('div');
+                        div.className = `message ${isMine ? 'mine' : 'others'}`;
+                        const timeStr = msg.fecha ? msg.fecha.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+                        div.innerHTML = `
+                             ${!isMine ? `<div class="message-author" style="color: var(--primary-color);">${msg.autor}</div>` : ''}
+                            ${msg.texto}
+                            <div style="font-size: 0.65rem; text-align: right; opacity: 0.7;">${timeStr}</div>`;
+                        container.appendChild(div);
+                    });
+                    container.scrollTop = container.scrollHeight;
+                });
+        }
+
+        window.enviarMensajeDocente = function (e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInputDocente');
+            const text = input.value.trim();
+            if (!text) return;
+
+            db.collection('mensajes').add({
+                uid: auth.currentUser.uid,
+                autor: "Profesor",
+                email: auth.currentUser.email,
+                texto: text,
+                fecha: firebase.firestore.FieldValue.serverTimestamp(),
+                rol: 'docente'
+            }).then(() => input.value = '').catch(err => console.error(err));
+        };
+
+        // 9. Analytics
+        let chartInstancePromedios = null;
+        let chartInstanceAprobacion = null;
+
+        function cargarAnalytics() {
+            // Check if chart canvas exists first
+            if (!document.getElementById('chartPromedios')) return;
+
+            db.collection('resultados_examenes').get().then(snapshot => {
+                const examenesData = {};
+                let aprobados = 0; let reprobados = 0;
+
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const nota = parseFloat(data.nota);
+                    if (!examenesData[data.tituloExamen]) examenesData[data.tituloExamen] = { sum: 0, count: 0 };
+                    examenesData[data.tituloExamen].sum += nota;
+                    examenesData[data.tituloExamen].count++;
+                    if (nota >= 11) aprobados++; else reprobados++;
+                });
+
+                const labels = Object.keys(examenesData);
+                const promedios = labels.map(l => (examenesData[l].sum / examenesData[l].count).toFixed(1));
+                renderCharts(labels, promedios, aprobados, reprobados);
+            });
+        }
+        window.cargarAnalytics = cargarAnalytics;
+
+        function renderCharts(labels, promedios, aprobados, reprobados) {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            const textColor = isDark ? '#f3f4f6' : '#1f2937';
+            const ctx1 = document.getElementById('chartPromedios').getContext('2d');
+            if (chartInstancePromedios) chartInstancePromedios.destroy();
+
+            chartInstancePromedios = new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{ label: 'Promedio', data: promedios, backgroundColor: 'rgba(59, 130, 246, 0.6)' }]
+                },
+                options: {
+                    plugins: { legend: { labels: { color: textColor } } },
+                    scales: { y: { ticks: { color: textColor } }, x: { ticks: { color: textColor } } }
+                }
+            });
+
+            const ctx2 = document.getElementById('chartAprobacion').getContext('2d');
+            if (chartInstanceAprobacion) chartInstanceAprobacion.destroy();
+            chartInstanceAprobacion = new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Aprobados', 'Reprobados'],
+                    datasets: [{ data: [aprobados, reprobados], backgroundColor: ['#10b981', '#ef4444'] }]
+                },
+                options: { plugins: { legend: { labels: { color: textColor } } } }
+            });
+        }
+
+        // 10. Pagos
+        function initPagosDocente() {
+            const tbody = document.getElementById('tablaPagosDocente');
+            if (!tbody) return;
+            db.collection('pagos').orderBy('fecha', 'desc').onSnapshot(snapshot => {
+                tbody.innerHTML = '';
+                if (snapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No hay pagos.</td></tr>';
+                    return;
+                }
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const fecha = data.fecha ? data.fecha.toDate().toLocaleDateString() : '---';
+                    let badge = data.estado === 'aprobado' ? '<span style="color:green">APROBADO</span>' : (data.estado === 'rechazado' ? '<span style="color:red">RECHAZADO</span>' : '<span style="color:orange">PENDIENTE</span>');
+
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td style="padding:10px">${fecha}</td>
+                        <td style="padding:10px"><strong>${data.alumno}</strong><br><small>${data.email}</small></td>
+                        <td style="padding:10px">${data.mes}<br><small>${data.metodo}</small></td>
+                        <td style="padding:10px">S/ ${data.monto}</td>
+                        <td style="padding:10px;text-align:center">${badge}</td>
+                        <td style="padding:10px;text-align:center">
+                            ${data.estado === 'pendiente' ? `
+                                <button onclick="actualizarPago('${doc.id}', 'aprobado')" style="background:#10b981;border:none;color:white;padding:5px;border-radius:4px;cursor:pointer">✓</button>
+                                <button onclick="actualizarPago('${doc.id}', 'rechazado')" style="background:#ef4444;border:none;color:white;padding:5px;border-radius:4px;cursor:pointer">✗</button>` : ''}
+                        </td>`;
+                    tbody.appendChild(row);
+                });
+            });
+        }
+
+        window.actualizarPago = function (id, estado) {
+            if (confirm('¿Confirmar acción?')) {
+                db.collection('pagos').doc(id).update({ estado: estado });
+            }
+        };
+
+        // 11. Exportar CSV
+        window.exportarAsistencias = function () {
+            db.collection('asistencias').orderBy('fecha', 'desc').limit(500).get().then(snapshot => {
+                let csv = "Fecha,Hora,Alumno,Email\n";
+                snapshot.forEach(doc => {
+                    const d = doc.data();
+                    const f = d.fecha ? d.fecha.toDate().toLocaleDateString() : '';
+                    const h = d.fecha ? d.fecha.toDate().toLocaleTimeString() : '';
+                    csv += `${f},${h},"${d.displayName || ''}","${d.email || ''}"\n`;
+                });
+                const blob = new Blob([csv], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'asistencias.csv';
+                a.click();
+            });
+        };
+
+    </script>
+</body>
+
+</html>

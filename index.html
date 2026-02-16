@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Academia Clase ABC - Expertos en clases virtuales, preparación pre-universitaria y asesoría escolar personalizada.">
+    <meta name="keywords" content="academia virtual, clases online, preuniversitario, asesoría escolar, huancayo, perú">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://claseabc.netlify.app/">
+    <meta property="og:title" content="Clase ABC | Tu Futuro Académico Empieza Aquí">
+    <meta property="og:description"
+        content="Domina tus estudios con la mejor Educación Virtual. Preparación pre-universitaria y asesoría escolar de alto nivel.">
+    <meta property="og:image"
+        content="https://img.freepik.com/free-vector/online-learning-concept-illustration_114360-4899.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://claseabc.netlify.app/">
+    <meta property="twitter:title" content="Clase ABC | Tu Futuro Académico Empieza Aquí">
+    <meta property="twitter:description"
+        content="Domina tus estudios con la mejor Educación Virtual. Preparación pre-universitaria y asesoría escolar de alto nivel.">
+    <meta property="twitter:image"
+        content="https://img.freepik.com/free-vector/online-learning-concept-illustration_114360-4899.jpg">
+
+    <title>Clase ABC | Tu Futuro Académico Empieza Aquí</title>
+
+    <!-- Favicon -->
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="recursos/logo de la academia abc.png">
+    <link rel="apple-touch-icon" href="recursos/logo de la academia abc.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="nuevos_estilos.css">
+
+    <!-- Dark Mode Init (Prevent Flash) -->
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+    </script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="recursos/logo de la academia abc.png" alt="Logo Clase ABC" class="nav-logo-img">
+                Clase <span class="highlight">ABC</span>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#inicio" class="nav-link active">Inicio</a>
+                <a href="#metodologia" class="nav-link">Metodología</a>
+                <a href="#programas" class="nav-link">Programas</a>
+                <a href="#testimonios" class="nav-link">Resultados</a>
+                <a href="login.html" class="nav-link">Aula Virtual</a>
+                <a href="#contacto" class="nav-link btn-nav">Contáctanos</a>
+            </div>
+
+
+            <button id="theme-toggle" class="theme-btn" aria-label="Cambiar tema">
+                <i class="fas fa-moon"></i>
+            </button>
+
+            <div class="menu-toggle" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <!-- Mobile Menu Overlay -->
+            <div class="mobile-overlay" id="mobile-overlay"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-bg"></div>
+        <div class="container hero-container">
+            <div class="hero-content" data-aos="fade-up">
+                <span class="badge">NUEVO: AULA VIRTUAL 2025</span>
+                <h1>Domina tus estudios con la mejor <span class="gradient-text">Educación Virtual</span></h1>
+                <p>Preparación pre-universitaria y asesoría escolar de alto nivel desde la comodidad de tu hogar.
+                    Metodología comprobada y docentes expertos.</p>
+                <div class="hero-buttons">
+                    <a href="https://wa.me/51965968003" class="btn btn-primary">
+                        <i class="fab fa-whatsapp"></i> Inscribirme Ahora
+                    </a>
+                    <a href="#programas" class="btn btn-secondary">
+                        Ver Programas
+                    </a>
+                </div>
+
+
+
+                <!-- Countdown Timer -->
+                <div class="countdown-container" data-aos="fade-up" data-aos-delay="100">
+                    <p class="countdown-label">🚀 ¡El Ciclo Repaso inicia en:</p>
+                    <div id="countdown" class="countdown">
+                        <div class="countdown-item">
+                            <span id="days">00</span>
+                            <small>Días</small>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="hours">00</span>
+                            <small>Hrs</small>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="minutes">00</span>
+                            <small>Min</small>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="seconds">00</span>
+                            <small>Seg</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-number">2k+</span>
+                        <span class="stat-label">Estudiantes</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Ingresos</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Soporte</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left" data-aos-delay="200">
+                <!-- Hero Image -->
+                <img src="recursos/willy_opt.png" alt="Profesor Willy - Director Académico"
+                    class="floating-img hero-mascot"
+                    style="max-width: 550px; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.2));">
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section id="metodologia" class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Tecnología Educativa de Punta</h2>
+                <p class="section-subtitle">Usamos las mejores herramientas para garantizar tu aprendizaje sin
+                    interrupciones.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="icon-box zoom-color">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Clases en Vivo HD</h3>
+                    <p>Sesiones interactivas vía <strong>Zoom Premium</strong>. Participa, pregunta y aprende como si
+                        estuvieras en primera fila.</p>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="icon-box classroom-color">
+                        <i class="fas fa-chalkboard"></i>
+                    </div>
+                    <h3>Aula Virtual 24/7</h3>
+                    <p>Todo tu material, grabaciones y tareas organizadas en <strong>Google Classroom</strong>. Acceso
+                        ilimitado.</p>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="icon-box whatsapp-color">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>Soporte Constante</h3>
+                    <p>Grupos de estudio y consultas directas con docentes a través de <strong>WhatsApp</strong>.</p>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="icon-box meet-color">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Tutoría Personalizada</h3>
+                    <p>Seguimiento individual de tu progreso y refuerzo académico cuando lo necesites.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Specs Section -->
+    <section id="requisitos" class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">¿Qué necesitas para estudiar?</h2>
+                <p class="section-subtitle">Requisitos mínimos para una experiencia óptima.</p>
+            </div>
+
+            <div class="tech-specs-container" data-aos="fade-up">
+                <div class="tech-item">
+                    <i class="fas fa-wifi"></i>
+                    <div class="tech-info">
+                        <h4>Internet Estable</h4>
+                        <p>Mínimo 10 Mbps para una transmisión fluida.</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-laptop"></i>
+                    <div class="tech-info">
+                        <h4>Dispositivo</h4>
+                        <p>PC, Laptop, Tablet o Smartphone funcional.</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-microphone"></i>
+                    <div class="tech-info">
+                        <h4>Audio</h4>
+                        <p>Audífonos o parlantes para escuchar claramente.</p>
+                    </div>
+                </div>
+                <div class="tech-item">
+                    <i class="fas fa-book-open"></i>
+                    <div class="tech-info">
+                        <h4>Ambiente</h4>
+                        <p>Un espacio iluminado y libre de distracciones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programas" class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Nuestros Programas</h2>
+                <p class="section-subtitle">Diseñados específicamente para cada etapa de tu formación académica.</p>
+            </div>
+
+            <div class="programs-grid">
+                <!-- Program 1 -->
+                <div class="program-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="program-image">
+                        <div class="overlay"></div>
+                        <i class="fas fa-graduation-cap program-icon"></i>
+                    </div>
+                    <div class="program-content">
+                        <span class="program-tag">Más Popular</span>
+                        <h3>Pre-Universitaria</h3>
+                        <p class="program-desc">Preparación intensiva para exámenes de admisión. Asegura tu vacante en
+                            las mejores universidades.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Simulacros tipo admisión</li>
+                            <li><i class="fas fa-check"></i> Material descargable</li>
+                            <li><i class="fas fa-check"></i> Repasos intensivos</li>
+                        </ul>
+                        <a href="https://wa.me/51965968003?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20el%20programa%20Pre-Universitario"
+                            class="btn btn-outline full-width">Solicitar Informes</a>
+                    </div>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="program-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="program-image secondary">
+                        <div class="overlay"></div>
+                        <i class="fas fa-book-reader program-icon"></i>
+                    </div>
+                    <div class="program-content">
+                        <h3>Nivelación Escolar</h3>
+                        <p class="program-desc">Para estudiantes de Primaria y Secundaria que necesitan reforzar
+                            materias específicas.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Asesoría matemática y ciencias</li>
+                            <li><i class="fas fa-check"></i> Ayuda con tareas</li>
+                            <li><i class="fas fa-check"></i> Técnicas de estudio</li>
+                        </ul>
+                        <a href="https://wa.me/51965968003?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20Nivelaci%C3%B3n%20Escolar"
+                            class="btn btn-outline full-width">Solicitar Informes</a>
+                    </div>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="program-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="program-image tertiary">
+                        <div class="overlay"></div>
+                        <i class="fas fa-rocket program-icon"></i>
+                    </div>
+                    <div class="program-content">
+                        <h3>Cursos Específicos</h3>
+                        <p class="program-desc">Domina materias complejas con módulos especializados y cortos.</p>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check"></i> Física y Química</li>
+                            <li><i class="fas fa-check"></i> Razonamiento Matemático</li>
+                            <li><i class="fas fa-check"></i> Comprensión Lectora</li>
+                        </ul>
+                        <a href="https://wa.me/51965968003?text=Hola,%20quisiera%20informaci%C3%B3n%20sobre%20Cursos%20Espec%C3%ADficos"
+                            class="btn btn-outline full-width">Solicitar Informes</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonios" class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Historias de Éxito</h2>
+                <p class="section-subtitle">Lo que dicen nuestros estudiantes y padres de familia.</p>
+            </div>
+
+            <div class="testimonials-slider">
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">"Gracias a Clase ABC logré ingresar a Ingeniería en el primer puesto. La
+                        metodología virtual es excelente y los profesores muy dedicados."</p>
+                    <div class="testimonial-author">
+                        <img src="recursos/retrato-estudiante-universitario-hispano-que-lleva-mochila-parado-pasillo-escuela.jpg"
+                            alt="Juan Diego" class="author-avatar-img">
+                        <div class="author-info">
+                            <h4>Juan Diego P.</h4>
+                            <span>Ingresante UNCP 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                    <p class="testimonial-text">"Mi hijo mejoró notablemente sus notas en matemáticas. La paciencia de
+                        los tutores es increíble. 100% recomendado."</p>
+                    <div class="testimonial-author">
+                        <img src="recursos/retrato-linda-mujer-joven-que-lleva-libros-mochila-sonrie.jpg"
+                            alt="Maria Rojas" class="author-avatar-img">
+                        <div class="author-info">
+                            <h4>María Rojas</h4>
+                            <span>Madre de Familia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: GALERÍA DE FOTOS -->
+    <section id="galeria" class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Nuestra Academia</h2>
+                <p class="section-subtitle">Conoce nuestras instalaciones y el ambiente de aprendizaje</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="recursos/Diapositiva1.JPG" alt="Instalaciones Clase ABC" loading="lazy">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="recursos/Diapositiva2.JPG" alt="Clases virtuales" loading="lazy">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="recursos/Diapositiva3.JPG" alt="Estudiantes" loading="lazy">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="recursos/Diapositiva4.JPG" alt="Material de estudio" loading="lazy">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: PROFESORES -->
+    <section id="profesores" class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Nuestro Equipo Docente</h2>
+                <p class="section-subtitle">Profesionales altamente calificados comprometidos con tu éxito</p>
+            </div>
+
+            <div class="teachers-grid">
+                <div class="teacher-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="teacher-image">
+                        <div class="teacher-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Prof. Carlos Méndez</h3>
+                        <span class="teacher-specialty">Matemáticas y Física</span>
+                        <p class="teacher-bio">Ingeniero con 10+ años de experiencia en preparación pre-universitaria.
+                            Especialista en métodos de resolución rápida.</p>
+                        <div class="teacher-badges">
+                            <span class="badge-small"><i class="fas fa-certificate"></i> Certificado</span>
+                            <span class="badge-small"><i class="fas fa-star"></i> 4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="teacher-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="teacher-image">
+                        <div class="teacher-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Prof. Ana Torres</h3>
+                        <span class="teacher-specialty">Química y Biología</span>
+                        <p class="teacher-bio">Bióloga con maestría en educación. Experta en ciencias naturales y
+                            métodos de memorización efectiva.</p>
+                        <div class="teacher-badges">
+                            <span class="badge-small"><i class="fas fa-certificate"></i> Certificado</span>
+                            <span class="badge-small"><i class="fas fa-star"></i> 5.0/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="teacher-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="teacher-image">
+                        <div class="teacher-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Prof. Luis Vargas</h3>
+                        <span class="teacher-specialty">Razonamiento Verbal</span>
+                        <p class="teacher-bio">Licenciado en Comunicación. Especialista en comprensión lectora y
+                            técnicas de análisis de textos.</p>
+                        <div class="teacher-badges">
+                            <span class="badge-small"><i class="fas fa-certificate"></i> Certificado</span>
+                            <span class="badge-small"><i class="fas fa-star"></i> 4.8/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="teacher-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="teacher-image">
+                        <div class="teacher-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Prof. María Sánchez</h3>
+                        <span class="teacher-specialty">Razonamiento Matemático</span>
+                        <p class="teacher-bio">Matemática pura con experiencia en olimpiadas. Experta en lógica y
+                            resolución de problemas complejos.</p>
+                        <div class="teacher-badges">
+                            <span class="badge-small"><i class="fas fa-certificate"></i> Certificado</span>
+                            <span class="badge-small"><i class="fas fa-star"></i> 4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: HORARIOS -->
+    <section id="horarios" class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Horarios Disponibles</h2>
+                <p class="section-subtitle">Elige el horario que mejor se adapte a tu rutina</p>
+            </div>
+
+            <div class="schedule-filters" data-aos="fade-up">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="preuni">Pre-Universitaria</button>
+                <button class="filter-btn" data-filter="escolar">Nivelación Escolar</button>
+                <button class="filter-btn" data-filter="especifico">Cursos Específicos</button>
+            </div>
+
+            <div class="schedule-table" data-aos="fade-up" data-aos-delay="200">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Programa</th>
+                            <th>Días</th>
+                            <th>Horario</th>
+                            <th>Modalidad</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="schedule-row" data-category="preuni">
+                            <td><strong>Pre-Universitaria</strong></td>
+                            <td>Lun - Vie</td>
+                            <td>3:00 PM - 6:00 PM</td>
+                            <td><span class="badge-virtual">Virtual</span></td>
+                            <td><a href="https://wa.me/51965968003?text=Quiero%20reservar%20horario%20Pre-U%20tarde"
+                                    class="btn-small">Reservar</a></td>
+                        </tr>
+                        <tr class="schedule-row" data-category="preuni">
+                            <td><strong>Pre-Universitaria</strong></td>
+                            <td>Lun - Vie</td>
+                            <td>6:00 PM - 9:00 PM</td>
+                            <td><span class="badge-virtual">Virtual</span></td>
+                            <td><a href="https://wa.me/51965968003?text=Quiero%20reservar%20horario%20Pre-U%20noche"
+                                    class="btn-small">Reservar</a></td>
+                        </tr>
+                        <tr class="schedule-row" data-category="escolar">
+                            <td><strong>Nivelación Escolar</strong></td>
+                            <td>Lun - Vie</td>
+                            <td>4:00 PM - 6:00 PM</td>
+                            <td><span class="badge-virtual">Virtual</span></td>
+                            <td><a href="https://wa.me/51965968003?text=Quiero%20reservar%20horario%20Nivelación"
+                                    class="btn-small">Reservar</a></td>
+                        </tr>
+                        <tr class="schedule-row" data-category="especifico">
+                            <td><strong>Matemáticas</strong></td>
+                            <td>Mar - Jue</td>
+                            <td>5:00 PM - 7:00 PM</td>
+                            <td><span class="badge-virtual">Virtual</span></td>
+                            <td><a href="https://wa.me/51965968003?text=Quiero%20reservar%20horario%20Matemáticas"
+                                    class="btn-small">Reservar</a></td>
+                        </tr>
+                        <tr class="schedule-row" data-category="especifico">
+                            <td><strong>Física y Química</strong></td>
+                            <td>Lun - Mie</td>
+                            <td>6:00 PM - 8:00 PM</td>
+                            <td><span class="badge-virtual">Virtual</span></td>
+                            <td><a href="https://wa.me/51965968003?text=Quiero%20reservar%20horario%20Física-Química"
+                                    class="btn-small">Reservar</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="schedule-note" data-aos="fade-up" data-aos-delay="300">
+                <p><i class="fas fa-info-circle"></i> También ofrecemos horarios personalizados. Contáctanos para más
+                    información.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: COMPARADOR DE PROGRAMAS -->
+    <section id="comparador" class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Compara Nuestros Programas</h2>
+                <p class="section-subtitle">Encuentra el programa perfecto para tus necesidades</p>
+            </div>
+
+            <div class="comparison-table" data-aos="fade-up" data-aos-delay="200">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Características</th>
+                            <th class="highlight-col">Pre-Universitaria</th>
+                            <th>Nivelación Escolar</th>
+                            <th>Cursos Específicos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Duración</strong></td>
+                            <td class="highlight-col">3-6 meses</td>
+                            <td>Flexible</td>
+                            <td>1-2 meses</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Horas semanales</strong></td>
+                            <td class="highlight-col">15 horas</td>
+                            <td>8 horas</td>
+                            <td>4-6 horas</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Simulacros</strong></td>
+                            <td class="highlight-col"><i class="fas fa-check text-success"></i></td>
+                            <td><i class="fas fa-times text-muted"></i></td>
+                            <td><i class="fas fa-times text-muted"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Material descargable</strong></td>
+                            <td class="highlight-col"><i class="fas fa-check text-success"></i></td>
+                            <td><i class="fas fa-check text-success"></i></td>
+                            <td><i class="fas fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Asesoría personalizada</strong></td>
+                            <td class="highlight-col"><i class="fas fa-check text-success"></i></td>
+                            <td><i class="fas fa-check text-success"></i></td>
+                            <td><i class="fas fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Grabaciones de clase</strong></td>
+                            <td class="highlight-col"><i class="fas fa-check text-success"></i></td>
+                            <td><i class="fas fa-check text-success"></i></td>
+                            <td><i class="fas fa-check text-success"></i></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Certificado</strong></td>
+                            <td class="highlight-col"><i class="fas fa-check text-success"></i></td>
+                            <td><i class="fas fa-times text-muted"></i></td>
+                            <td><i class="fas fa-check text-success"></i></td>
+                        </tr>
+                        <tr class="price-row">
+                            <td><strong>Inversión mensual</strong></td>
+                            <td class="highlight-col"><strong>S/ 250</strong></td>
+                            <td><strong>S/ 180</strong></td>
+                            <td><strong>S/ 120</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="comparison-cta" data-aos="fade-up" data-aos-delay="300">
+                <p><strong>🎉 Promoción Especial:</strong> 20% de descuento en tu primera mensualidad</p>
+                <a href="https://wa.me/51965968003?text=Quiero%20aprovechar%20la%20promoción%20del%2020%25"
+                    class="btn btn-primary">Aprovechar Promoción</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: CALENDARIO DE EVENTOS -->
+    <section id="eventos" class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Próximos Eventos</h2>
+                <p class="section-subtitle">Mantén informado sobre fechas importantes</p>
+            </div>
+
+            <div class="events-grid">
+                <div class="event-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="event-date">
+                        <span class="day">15</span>
+                        <span class="month">MAR</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Inicio Ciclo Verano 2025</h3>
+                        <p><i class="fas fa-clock"></i> 3:00 PM</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Virtual - Zoom</p>
+                        <a href="https://wa.me/51965968003?text=Quiero%20inscribirme%20al%20Ciclo%20Verano"
+                            class="btn-small">Inscribirme</a>
+                    </div>
+                </div>
+
+                <div class="event-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="event-date">
+                        <span class="day">20</span>
+                        <span class="month">MAR</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Charla Informativa Gratuita</h3>
+                        <p><i class="fas fa-clock"></i> 6:00 PM</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Virtual - Google Meet</p>
+                        <a href="https://wa.me/51965968003?text=Quiero%20asistir%20a%20la%20charla%20informativa"
+                            class="btn-small">Reservar Cupo</a>
+                    </div>
+                </div>
+
+                <div class="event-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="event-date">
+                        <span class="day">25</span>
+                        <span class="month">MAR</span>
+                    </div>
+                    <div class="event-info">
+                        <h3>Simulacro de Admisión UNCP</h3>
+                        <p><i class="fas fa-clock"></i> 9:00 AM</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Virtual</p>
+                        <a href="https://wa.me/51965968003?text=Quiero%20participar%20en%20el%20simulacro"
+                            class="btn-small">Participar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-content" data-aos="fade-up">
+            <h2>¿Listo para alcanzar tu máximo potencial?</h2>
+            <p>No esperes más. Las vacantes son limitadas. ¡Únete a la nueva era de la educación!</p>
+            <a href="https://wa.me/51965968003" class="btn btn-white pulse-animation">
+                <i class="fab fa-whatsapp"></i> Hablar con un Asesor
+            </a>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Preguntas Frecuentes</h2>
+                <p class="section-subtitle">Resolvemos tus dudas sobre la modalidad virtual.</p>
+            </div>
+
+            <div class="faq-container">
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question">
+                        <h3>¿Qué pasa si falto a una clase en vivo?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>¡No te preocupes! Todas las clases quedan <strong>grabadas en HD</strong> y se suben al Aula
+                            Virtual el mismo día. Podrás verlas las veces que quieras.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question">
+                        <h3>¿Cómo accedo al material de estudio?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Todo el material (guías, separatas, simulacros) se entrega en formato PDF descargable a
+                            través de nuestra plataforma Google Classroom.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-question">
+                        <h3>¿Puedo hacer preguntas al profesor?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, absolutamente. Nuestras clases en Zoom permiten activar tu micrófono o escribir en el
+                            chat. Además, tienes acceso a grupos de WhatsApp exclusivos para dudas.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="400">
+                    <div class="faq-question">
+                        <h3>¿Cuáles son los medios de pago?</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Aceptamos transferencias bancarias (BCP, Interbank, BBVA), Yape y Plin. Todo desde la
+                            seguridad de tu celular.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="section bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Envíanos un Mensaje</h2>
+                <p class="section-subtitle">Estamos listos para resolver todas tus dudas.</p>
+            </div>
+            <div class="contact-wrapper" style="max-width: 600px; margin: 0 auto;">
+                <div class="contacto-form">
+                    <form id="contact-form" action="https://formspree.io/f/xbjnlwqe" method="POST">
+                        <div class="form-group">
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="_replyto" placeholder="Tu email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="telefono" name="telefono" placeholder="Tu teléfono">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="mensaje" name="message" placeholder="Tu mensaje" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">
+                        Clase <span class="highlight">ABC</span>
+                    </a>
+                    <p class="footer-desc">Transformando la educación en Huancayo y todo el Perú con innovación y
+                        calidad académica.</p>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/ClaseAbcAcademia" target="_blank"><i
+                                class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/clase_abc" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#metodologia">Metodología</a></li>
+                        <li><a href="#programas">Programas</a></li>
+                        <li><a href="#testimonios">Testimonios</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contacto</h3>
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Huancayo, Perú (100% Virtual)</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+51 965 968 003</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>claseabc@outlook.es</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Clase ABC. Todos los derechos reservados. | Desarrollado con ❤️ por Rodrigo Alejandro
+                    Vega Rojas (DarckRovert)</p>
+                <div class="footer-links">
+                    <a href="legal.html#privacidad">Política de Privacidad</a>
+                    <a href="legal.html#terminos">Términos y Condiciones</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Promo Modal -->
+    <div id="promo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img src="recursos/Diapositiva1.JPG" alt="Ciclo Verano 2025" class="promo-image" loading="lazy">
+            <div class="modal-actions">
+                <a href="https://wa.me/51965968003?text=Quiero%20inscribirme%20al%20Ciclo%20Verano%202025"
+                    class="btn btn-primary">¡Inscribirme Ahora!</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Widget -->
+    <a href="https://wa.me/51965968003?text=Hola,%20quisiera%20m%C3%A1s%20informaci%C3%B3n" class="whatsapp-btn"
+        target="_blank" title="¡Escríbenos por WhatsApp!">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
+    <script src="nuevas_funciones.js"></script>
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then(reg => console.log('SW registrado', reg))
+                    .catch(err => console.log('SW error', err));
+            });
+        }
+    </script>
+</body>
+
+</html>
